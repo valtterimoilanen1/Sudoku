@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sudoku</title>
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sudoku">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <button id="newBtn" class="chip" data-t="newGame"></button>
+      <h1>Sudoku</h1>
+      <button id="settingsBtn" class="chip" data-t="settings"></button>
+    </header>
+
+    <div class="status">
+      <span id="level"></span>
+      <span id="mistakes"></span>
+      <span id="time">0:00</span>
+    </div>
+
+    <div id="board" role="grid"></div>
+
+    <div class="tools">
+      <button id="undoBtn" data-t="undo"></button>
+      <button id="eraseBtn" data-t="erase"></button>
+      <button id="notesBtn" data-t="notes" aria-pressed="false"></button>
+      <button id="hintBtn" data-t="hint"></button>
+    </div>
+
+    <div id="pad"></div>
+  </main>
+
+  <dialog id="newDialog">
+    <h2 data-t="newGame"></h2>
+    <p class="muted" data-t="replaceNote"></p>
+    <div class="levels">
+      <button data-level="easy"><span data-t="easy"></span><small data-best="easy"></small></button>
+      <button data-level="medium"><span data-t="medium"></span><small data-best="medium"></small></button>
+      <button data-level="hard"><span data-t="hard"></span><small data-best="hard"></small></button>
+    </div>
+    <button class="close" data-t="cancel"></button>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <h2 data-t="settings"></h2>
+    <label><span data-t="language"></span>
+      <select id="langSelect">
+        <option value="fi">Suomi</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <label><span data-t="theme"></span>
+      <select id="themeSelect">
+        <option value="auto" data-t="themeAuto"></option>
+        <option value="light" data-t="themeLight"></option>
+        <option value="dark" data-t="themeDark"></option>
+      </select>
+    </label>
+    <label><span data-t="showErrors"></span>
+      <input type="checkbox" id="errorsCheck">
+    </label>
+    <button class="close" data-t="done"></button>
+  </dialog>
+
+  <dialog id="winDialog">
+    <h2 data-t="solved"></h2>
+    <p id="winText"></p>
+    <button id="againBtn" class="primary" data-t="newGame"></button>
+    <button class="close" data-t="close"></button>
+  </dialog>
+
+  <script src="sudoku.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
